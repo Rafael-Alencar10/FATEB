@@ -1,0 +1,44 @@
+saldo = 0
+limite = 1000
+extrato = ""
+
+nome = input("Digite seu nome: ")
+
+while True:
+    print("1 - Depositar")
+    print("2 - Sacar")
+    print("3 - Saldo")
+    print("0 - Sair")
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        valor = float(input("Valor do depósito: "))
+        saldo += valor
+        print(f"\nFoi depositado R${valor:.2f} em sua conta, saldo atual R$ {saldo:.2f}\n")
+
+    elif opcao == "2":
+        valor = float(input("\nValor do saque: "))
+
+        if valor > saldo + limite:
+            print("\nSaldo insuficiente!\n")
+        elif valor > saldo and valor < limite:
+            cheque_especial = valor - saldo
+            print(f"\nSaldo insuficiente. Será utilizado do CHEQUE ESPECIAL: R$ {cheque_especial:.2f}\n")
+            saldo -= valor
+            extrato += f"Saque: R$ {valor:.2f}\n"
+        else:
+            saldo -= valor
+            extrato += f"\nSaque: R$ {valor:.2f}. Saldo atual {saldo}\n"
+            print(f"\nSaque de R${valor:.2f} realizado com sucesso. Saldo atual: R${saldo:.2f}\n")
+
+
+    elif opcao == "3":
+        print("\n=== SALDO ===")
+        print(f"Saldo atual: R$ {saldo:.2f}")
+
+    elif opcao == "0":
+        print(f"\nObrigado por usar nosso caixa eletronico {nome}! Até logo!")
+        break
+
+    else:
+        print("\nOpção inválida!\n")
